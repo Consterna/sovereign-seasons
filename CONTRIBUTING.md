@@ -31,12 +31,14 @@
 
 ```
 sovereign-seasons/
-├── sovereign-seasons-core/        # Motor central: calendario, estaciones, invernaderos y API
-├── sovereign-seasons-pantry/      # Descomposición de alimentos y bodegas frías
-├── sovereign-seasons-logistics/   # Logística de transporte, fardos y silos
-├── sovereign-seasons-commerce/    # Economía estacional y contratos de suministro
-├── sovereign-seasons-resourcepack/# Texturas, glifos y recursos visuales
-└── docker/                        # Infraestructura y scripts de entorno de pruebas
+├── sovereign-seasons-core/         # Motor central: calendario, estaciones, invernaderos, temperatura y API
+├── sovereign-seasons-pantry/       # Descomposición de alimentos, bodegas frías y ahumado
+├── sovereign-seasons-logistics/    # Nieve y barro, caminos, ventiscas, cajas a granel y peso de carga
+├── sovereign-seasons-commerce/     # Economía estacional con esmeraldas y aldeanos
+├── sovereign-seasons-resourcepack/ # Resource pack de estaciones y servidor HTTP que lo aloja
+├── tools/                          # Pruebas de juego (e2e con bot) y generador del resource pack
+├── docker/                         # Infraestructura y scripts de entorno de pruebas
+└── .github/                        # Workflows de CI, plantillas de issues y PR, CODEOWNERS
 ```
 
 ---
@@ -109,7 +111,8 @@ Antes de enviar cualquier cambio, ejecuta la suite de pruebas automatizadas:
 2. Verifica que el build pase limpiamente sin errores de compilación ni fallos en pruebas.
 3. Abre un Pull Request utilizando la plantilla predeterminada ([`PULL_REQUEST_TEMPLATE.md`](.github/PULL_REQUEST_TEMPLATE.md)).
 4. Asegúrate de describir claramente la motivación, los módulos afectados y las pruebas realizadas.
-5. El pipeline de CI validará automáticamente la compilación y la suite de pruebas en Ubuntu con Java 21 Temurin.
+5. Si cambias el `README.md`, actualiza también sus traducciones ([`README.en.md`](README.en.md) y [`README.zh-CN.md`](README.zh-CN.md)).
+6. El pipeline de CI validará automáticamente la compilación y la suite de pruebas en Ubuntu con Java 21 Temurin.
 
 ---
 
