@@ -38,3 +38,6 @@ tools/e2e/node_modules/
 # Estado local de herramientas de desarrollo
 .dialectic/
 .agy-session.json
+
+# Local run of the CI smoke test (tools/ci/smoke-test.sh)
+smoketest*/
