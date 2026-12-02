@@ -367,6 +367,7 @@ class ConfigAndCalendarEdgeCasesTest {
             CalendarDate date = manager.getDate(mockWorld);
             assertThat(date.season()).isEqualTo(Season.SPRING);
             assertThat(date.dayOfSeason()).isEqualTo(7);
+            assertThat(fired).anyMatch(com.sovereignseasons.api.event.SeasonChangeEvent.class::isInstance);
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
