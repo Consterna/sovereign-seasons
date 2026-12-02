@@ -1,5 +1,7 @@
 # 🌾 Sovereign Seasons
 
+*Español · [English](README.en.md) · [简体中文](README.zh-CN.md)*
+
 [![CI Pipeline](https://github.com/Consterna/sovereign-seasons/actions/workflows/ci.yml/badge.svg)](https://github.com/Consterna/sovereign-seasons/actions/workflows/ci.yml)
 [![CodeQL Analysis](https://github.com/Consterna/sovereign-seasons/actions/workflows/codeql.yml/badge.svg)](https://github.com/Consterna/sovereign-seasons/actions/workflows/codeql.yml)
 [![Secret Scanning](https://github.com/Consterna/sovereign-seasons/actions/workflows/secret-scanning.yml/badge.svg)](https://github.com/Consterna/sovereign-seasons/actions/workflows/secret-scanning.yml)
@@ -235,4 +237,5 @@ Los datos de mundos, configuraciones del plugin y logs persisten localmente en e
 - **Aviso Legal y Derechos de Autor:** Consulta [NOTICE](NOTICE) y [COPYRIGHT](COPYRIGHT) para detalles sobre titularidad de autor, política de marcas, requerimientos anti-plagio y descargo de marcas de Mojang AB.
 - **Guía de Contribución:** Consulta [CONTRIBUTING.md](CONTRIBUTING.md) para detalles sobre estándares de código, pruebas, DCO (Developer Certificate of Origin) y política de forks/re-branding.
 - **Seguridad y Análisis SAST:** Consulta [SECURITY.md](SECURITY.md) para conocer la política de divulgación coordinada de vulnerabilidades y la integración de análisis continuo con CodeQL.
+- **Ayuda y Soporte:** Consulta [SUPPORT.md](SUPPORT.md) para saber dónde pedir ayuda.
 - **Código de Conducta:** Consulta [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) para conocer las normas de convivencia de la comunidad.

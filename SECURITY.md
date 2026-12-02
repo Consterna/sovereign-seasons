@@ -10,7 +10,7 @@ Actualmente se proporciona soporte activo y parches de seguridad para las siguie
 
 | Versión | Soportada | Notas |
 | :--- | :---: | :--- |
-| `1.0.x` | :white_check_mark: | Versión activa (Paper / Folia 1.20.4–1.21.x) |
+| `1.x` | :white_check_mark: | Última versión publicada de cada módulo: `core` 1.1.x; `pantry`, `logistics`, `commerce` y `resourcepack` 1.0.x (Paper / Folia 1.20.4–26.3) |
 | `< 1.0.0` | :x: | Versiones preliminares descontinuadas |
 
 ---
@@ -42,7 +42,7 @@ Si descubres una posible vulnerabilidad de seguridad, por favor **NO abras un is
 
 Para evaluar y reproducir el vector de ataque eficazmente, por favor incluye:
 - Descripción detallada de la vulnerabilidad y vector de ataque.
-- Módulos afectados (`sovereign-seasons-core`, `pantry`, `logistics`, `commerce`).
+- Módulos afectados (`sovereign-seasons-core`, `pantry`, `logistics`, `commerce`, `resourcepack`).
 - Pasos reproducibles o script/comando de prueba (PoC o reproductor mínimo).
 - Entorno de prueba: Versión de servidor (Paper o Folia), compilación específica y versión de Java.
 - Impacto potencial estimado en el servidor y sus jugadores.
@@ -54,7 +54,7 @@ Para evaluar y reproducir el vector de ataque eficazmente, por favor incluye:
 - **Confirmación inicial:** En un plazo máximo de 48 horas tras el reporte.
 - **Evaluación técnica:** Diagnóstico de severidad (CVSS) y mitigación preliminar en 7 días hábiles.
 - **Despliegue de parche:** Creación de un parche en una bifurcación privada de GitHub Security Advisories.
-- **Divulgación pública:** Publicación coordinada de un GitHub Security Advisory junto con una versión menor correctiva (`v1.0.x`) en GitHub Releases.
+- **Divulgación pública:** Publicación coordinada de un GitHub Security Advisory junto con una versión correctiva (`v1.x.y`) en GitHub Releases.
 
 ---
 

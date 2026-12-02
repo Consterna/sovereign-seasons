@@ -1,0 +1,24 @@
+changelog:
+  exclude:
+    labels:
+      - duplicate
+      - invalid
+      - wontfix
+  categories:
+    - title: "✨ Novedades"
+      labels:
+        - enhancement
+    - title: "🐛 Correcciones"
+      labels:
+        - bug
+    - title: "📚 Documentación"
+      labels:
+        - documentation
+    - title: "📦 Dependencias y automatización"
+      labels:
+        - dependencies
+        - github_actions
+        - docker
+    - title: "Otros cambios"
+      labels:
+        - "*"
