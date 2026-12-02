@@ -24,19 +24,24 @@ java {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:1.20.4-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
     // Core and Pantry relocate their own FoliaLib copies, so Logistics shades and relocates a separate one
     implementation("com.github.TechnicallyCoded:FoliaLib:0.4.4")
     compileOnly(project(":sovereign-seasons-core"))
     // Optional integration: only used when Pantry is installed
     compileOnly(project(":sovereign-seasons-pantry"))
 
-    testImplementation("io.papermc.paper:paper-api:1.20.4-R0.1-SNAPSHOT")
+    testImplementation("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
     testImplementation(project(":sovereign-seasons-core"))
     testImplementation(project(":sovereign-seasons-pantry"))
+    // Only to bootstrap Paper's registries (Material.isBlock/isItem/isAir) so the hand-rolled
+    // Proxy-based tests below don't need a real server; see
+    // com.sovereignseasons.logistics.testsupport.MockBukkitBootstrapListener.
+    testImplementation("org.mockbukkit.mockbukkit:mockbukkit-v1.21:4.110.0")
     testImplementation(platform("org.junit:junit-bom:5.14.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    // compile scope too: the MockBukkitBootstrapListener implements LauncherSessionListener
+    testImplementation("org.junit.platform:junit-platform-launcher")
     testImplementation("org.assertj:assertj-core:3.27.7")
 }
 

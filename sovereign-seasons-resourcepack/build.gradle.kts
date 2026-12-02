@@ -24,12 +24,12 @@ java {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:1.20.4-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
     // Core and the other modules relocate their own FoliaLib copies, so this plugin shades and relocates a separate one
     implementation("com.github.TechnicallyCoded:FoliaLib:0.4.4")
     compileOnly(project(":sovereign-seasons-core"))
 
-    testImplementation("io.papermc.paper:paper-api:1.20.4-R0.1-SNAPSHOT")
+    testImplementation("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
     testImplementation(project(":sovereign-seasons-core"))
     // The pack's crate models must match the custom model data that Logistics gives its crates
     testImplementation(project(":sovereign-seasons-logistics"))
