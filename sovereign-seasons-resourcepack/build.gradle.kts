@@ -1,3 +1,14 @@
+// Fuerza versiones sin vulnerabilidades en las dependencias transitivas del plugin Shadow.
+buildscript {
+    dependencies {
+        constraints {
+            classpath("org.apache.logging.log4j:log4j-core:2.25.5")
+            classpath("org.apache.logging.log4j:log4j-api:2.25.5")
+            classpath("org.codehaus.plexus:plexus-utils:4.0.3")
+        }
+    }
+}
+
 plugins {
     `java-library`
     id("com.gradleup.shadow") version "8.3.11"

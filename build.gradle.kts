@@ -7,8 +7,8 @@ buildscript {
     }
     dependencies {
         constraints {
-            classpath("org.apache.logging.log4j:log4j-core:2.25.3")
-            classpath("org.apache.logging.log4j:log4j-api:2.25.3")
+            classpath("org.apache.logging.log4j:log4j-core:2.25.5")
+            classpath("org.apache.logging.log4j:log4j-api:2.25.5")
             classpath("org.codehaus.plexus:plexus-utils:4.0.3")
         }
     }
