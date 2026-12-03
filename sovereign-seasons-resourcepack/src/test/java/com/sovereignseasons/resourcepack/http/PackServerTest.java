@@ -98,6 +98,12 @@ class PackServerTest {
         }
         assertThat(post.getResponseCode()).isEqualTo(405);
         assertThat(raw("NONSENSE\r\n\r\n")).startsWith("HTTP/1.1 400");
+        // A handler leaves the open connections only after it would have counted a download, so once they are all
+        // gone a late count can no longer slip past the check below
+        for (int i = 0; i < 250 && server.getOpenConnections() > 0; i++) {
+            Thread.sleep(20);
+        }
+        assertThat(server.getOpenConnections()).isZero();
         assertThat(server.getServedCount()).isZero();
     }
 
