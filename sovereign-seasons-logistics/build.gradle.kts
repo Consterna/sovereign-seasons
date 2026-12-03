@@ -2,9 +2,9 @@
 buildscript {
     dependencies {
         constraints {
-            classpath("org.apache.logging.log4j:log4j-core:2.25.5")
-            classpath("org.apache.logging.log4j:log4j-api:2.25.5")
-            classpath("org.codehaus.plexus:plexus-utils:4.0.3")
+            classpath("org.apache.logging.log4j:log4j-core:2.26.1")
+            classpath("org.apache.logging.log4j:log4j-api:2.26.1")
+            classpath("org.codehaus.plexus:plexus-utils:4.2.0")
         }
     }
 }
@@ -34,7 +34,7 @@ dependencies {
     testImplementation("io.papermc.paper:paper-api:1.20.4-R0.1-SNAPSHOT")
     testImplementation(project(":sovereign-seasons-core"))
     testImplementation(project(":sovereign-seasons-pantry"))
-    testImplementation(platform("org.junit:junit-bom:5.14.4"))
+    testImplementation(platform("org.junit:junit-bom:5.14.5"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
     testImplementation("org.assertj:assertj-core:3.27.7")

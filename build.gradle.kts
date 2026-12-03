@@ -7,9 +7,9 @@ buildscript {
     }
     dependencies {
         constraints {
-            classpath("org.apache.logging.log4j:log4j-core:2.25.5")
-            classpath("org.apache.logging.log4j:log4j-api:2.25.5")
-            classpath("org.codehaus.plexus:plexus-utils:4.0.3")
+            classpath("org.apache.logging.log4j:log4j-core:2.26.1")
+            classpath("org.apache.logging.log4j:log4j-api:2.26.1")
+            classpath("org.codehaus.plexus:plexus-utils:4.2.0")
         }
     }
 }
@@ -53,7 +53,7 @@ subprojects {
     plugins.withType<JavaPlugin> {
         dependencies {
             constraints {
-                add("implementation", "org.apache.commons:commons-lang3:3.21.0")
+                add("implementation", "org.apache.commons:commons-lang3:3.22.0")
             }
         }
     }
