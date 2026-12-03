@@ -104,6 +104,24 @@ if [[ "$STARTED" != true ]]; then
   exit 1
 fi
 
+# The later grep is case-sensitive and only looks for the plugin-tagged log prefixes a
+# plugin prints once it reaches onEnable(); a plugin that fails earlier (e.g. Paper
+# rejecting its jar) can log only a lowercase jar filename, which that grep would miss,
+# and the console commands below would then just silently be unknown commands. Assert
+# every plugin actually reached "Enabling ..." before relying on any of that.
+echo "Checking that all 5 plugins finished loading..."
+MISSING_PLUGINS=()
+for name in SovereignSeasons-Core SovereignSeasons-Pantry SovereignSeasons-Logistics SovereignSeasons-Commerce SovereignSeasons-ResourcePack; do
+  if ! grep -qF "Enabling $name" "$SERVER_DIR/console.log"; then
+    MISSING_PLUGINS+=("$name")
+  fi
+done
+if [[ ${#MISSING_PLUGINS[@]} -gt 0 ]]; then
+  echo "These plugins never finished loading: ${MISSING_PLUGINS[*]}" >&2
+  tail -n 60 "$SERVER_DIR/console.log" >&2
+  exit 1
+fi
+
 echo "Driving the 5 plugins through their basic console commands..."
 send "plugins" 2
 send "season info" 2
