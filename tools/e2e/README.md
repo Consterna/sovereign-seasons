@@ -100,6 +100,28 @@ El mundo se borra en cada pasada porque el bot reaparece donde se desconectó y 
   - La carne cruda de un cofre se pudre tras cinco días de verano.
   - La carne del inventario se pudre y el jugador recibe el aviso.
 
+## Pruebas de carga (rendimiento, no correctitud)
+
+`perf/run-load-scenarios.js` usa varios bots para golpear las rutas de código más sensibles a
+rendimiento encontradas en la base de código (invalidación de caché de invernadero/bodega en
+cada romper/colocar bloque, `BlockFromToEvent` de líquidos fluyendo, TNT/fuego, muchos
+jugadores cerca de agua/hielo o dentro de invernaderos, una ráfaga de conexiones contra el
+servidor HTTP del resource pack, y una prueba de resistencia), midiendo con el comando nativo
+de Paper `/tick query` (sin plugins nuevos) antes, durante y después de cada uno:
+
+```bash
+node tools/e2e/perf/run-load-scenarios.js testserver/server.properties
+node tools/e2e/perf/run-load-scenarios.js testserver/server.properties --scenario blockstorm --bots 8
+node tools/e2e/perf/run-load-scenarios.js testserver/server.properties --scenario soak --soak-ms 1800000
+```
+
+Necesita el servidor ya arrancado (no lo inicia ni lo detiene). Los 7 escenarios (`blockstorm`,
+`fluidflow`, `tntfire`, `nearwater`, `greenhouses`, `packjoins`, `soak`) se probaron uno por uno
+contra un servidor real: sin excepciones en el log y dentro de los umbrales de MSPT del plan de
+pruebas. `spark` (integrado en Paper 1.21+) solo expone `/spark profiler start --timeout <s>` por
+RCON en esta versión — útil para que revises un reporte a mano si algo sale lento, pero no da un
+número al momento, así que no se usa para el pase/falla automático.
+
 ## Lo que no cubre
 - **Lo visual (escarcha en pantalla, colores, tooltips):** sigue la guía [MANUAL_CHECKS.md](MANUAL_CHECKS.md) con tu propio cliente.
 - **Dos jugadores a la vez:** el bot juega solo. Sigue [MULTIPLAYER_CHECKS.md](MULTIPLAYER_CHECKS.md) con 2 clientes (o 1 cliente + un segundo bot) para los casos de aislamiento de estado por jugador/mundo/chunk/aldeano.
