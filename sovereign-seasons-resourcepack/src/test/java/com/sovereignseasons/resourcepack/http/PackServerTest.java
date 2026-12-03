@@ -76,7 +76,12 @@ class PackServerTest {
         HttpURLConnection head = open("/sovereignseasons/sovereign-seasons-base.zip", "HEAD");
         assertThat(head.getResponseCode()).isEqualTo(200);
         assertThat(head.getContentLengthLong()).isEqualTo(ZIP.length);
-        assertThat(open("/sovereignseasons/sovereign-seasons-base.zip?v=2", "GET").getResponseCode()).isEqualTo(200);
+        HttpURLConnection query = open("/sovereignseasons/sovereign-seasons-base.zip?v=2", "GET");
+        try {
+            assertThat(query.getResponseCode()).isEqualTo(200);
+        } finally {
+            query.disconnect();
+        }
         // The server counts a download only once the response is fully written, so the client can get its bytes
         // a moment before the counter moves: wait for it (bounded), then require the exact count
         for (int i = 0; i < 250 && server.getServedCount() < 3; i++) {
