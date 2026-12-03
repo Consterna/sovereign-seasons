@@ -126,3 +126,6 @@ número al momento, así que no se usa para el pase/falla automático.
 - **Lo visual (escarcha en pantalla, colores, tooltips):** sigue la guía [MANUAL_CHECKS.md](MANUAL_CHECKS.md) con tu propio cliente.
 - **Dos jugadores a la vez:** el bot juega solo. Sigue [MULTIPLAYER_CHECKS.md](MULTIPLAYER_CHECKS.md) con 2 clientes (o 1 cliente + un segundo bot) para los casos de aislamiento de estado por jugador/mundo/chunk/aldeano.
 - **El bot en Paper 26.3:** espera a que Mineflayer soporte ese protocolo. Mientras tanto, solo hay prueba de humo por consola.
+
+## ¿Listo para publicar?
+[RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) junta todo lo anterior (más la matriz de versiones y las pruebas de carga) en un solo checklist, en el orden en que correrlo antes de etiquetar un release.

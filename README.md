@@ -161,7 +161,7 @@ El proyecto utiliza Java 21 y Gradle Wrapper autónomo:
 ./gradlew shadowJar
 ```
 
-Además hay **pruebas de juego reales** con un servidor Paper local y un bot (Mineflayer), sin necesidad de Docker: 103 comprobaciones (core, pantry, logistics, commerce, resource pack, lluvia natural y aparición de mobs) verificadas en Paper 1.21.11 y 26.1.2. Consulta [tools/e2e/README.md](tools/e2e/README.md) y, para revisar lo visual con tu cliente, [tools/e2e/MANUAL_CHECKS.md](tools/e2e/MANUAL_CHECKS.md).
+Además hay **pruebas de juego reales** con un servidor Paper local y un bot (Mineflayer), sin necesidad de Docker: 103 comprobaciones (core, pantry, logistics, commerce, resource pack, lluvia natural y aparición de mobs) verificadas en Paper 1.21.11 y 26.1.2. Consulta [tools/e2e/README.md](tools/e2e/README.md) y, para revisar lo visual con tu cliente, [tools/e2e/MANUAL_CHECKS.md](tools/e2e/MANUAL_CHECKS.md). Antes de publicar una versión, sigue [tools/e2e/RELEASE_CHECKLIST.md](tools/e2e/RELEASE_CHECKLIST.md).
 
 Los artefactos compilados se generarán en:
 - `sovereign-seasons-core/build/libs/sovereign-seasons-core-1.1.0.jar`
