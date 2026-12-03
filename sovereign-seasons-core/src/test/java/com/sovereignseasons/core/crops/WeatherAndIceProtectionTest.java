@@ -25,6 +25,7 @@ import com.sovereignseasons.api.greenhouse.GreenhouseService;
 import com.sovereignseasons.core.calendar.WorldCalendarManager;
 import com.sovereignseasons.core.config.SeasonsConfig;
 import com.sovereignseasons.core.greenhouse.GreenhouseDetector;
+import org.bukkit.ExplosionResult;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
@@ -345,7 +346,7 @@ class WeatherAndIceProtectionTest {
         Block campfireBlock = createMockBlock(Material.CAMPFIRE, campfireLoc);
 
         org.bukkit.event.entity.EntityExplodeEvent entityExplode = new org.bukkit.event.entity.EntityExplodeEvent(
-                null, glassLoc, new ArrayList<>(List.of(glassBlock, campfireBlock)), 1.0f
+                null, glassLoc, new ArrayList<>(List.of(glassBlock, campfireBlock)), 1.0f, ExplosionResult.DESTROY
         );
         listener.onEntityExplode(entityExplode);
 

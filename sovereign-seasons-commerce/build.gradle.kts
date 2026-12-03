@@ -24,17 +24,22 @@ java {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:1.20.4-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
     compileOnly(project(":sovereign-seasons-core"))
     // Optional integrations: only used when Pantry or Logistics are installed
     compileOnly(project(":sovereign-seasons-pantry"))
     compileOnly(project(":sovereign-seasons-logistics"))
 
-    testImplementation("io.papermc.paper:paper-api:1.20.4-R0.1-SNAPSHOT")
+    testImplementation("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
     testImplementation(project(":sovereign-seasons-core"))
+    // Only to bootstrap Paper's registries (Material.isItem/isAir) so the hand-rolled
+    // Proxy-based tests below don't need a real server; see
+    // com.sovereignseasons.commerce.testsupport.MockBukkitBootstrapListener.
+    testImplementation("org.mockbukkit.mockbukkit:mockbukkit-v1.21:4.110.0")
     testImplementation(platform("org.junit:junit-bom:5.14.4"))
     testImplementation("org.junit.jupiter:junit-jupiter")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+    // compile scope too: the MockBukkitBootstrapListener implements LauncherSessionListener
+    testImplementation("org.junit.platform:junit-platform-launcher")
     testImplementation("org.assertj:assertj-core:3.27.7")
 }
 

@@ -56,3 +56,30 @@ jobs:
             sovereign-seasons-resourcepack/build/packs/*.zip
           if-no-files-found: error
           retention-days: 14
+
+  smoke-test:
+    name: Smoke Test (real Paper server, Java 21)
+    needs: build-and-test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+          cache: 'gradle'
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Build shadow JAR packages
+        run: ./gradlew shadowJar --no-daemon
+
+      - name: Boot the 5 plugins on a real Paper 1.21.11 server
+        run: |
+          chmod +x tools/ci/smoke-test.sh
+          tools/ci/smoke-test.sh smoketest "$(command -v java)" 1.21.11

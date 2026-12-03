@@ -1,7 +1,7 @@
 name: SovereignSeasons-Logistics
 version: '${version}'
 main: com.sovereignseasons.logistics.SovereignSeasonsLogisticsPlugin
-api-version: '1.20'
+api-version: '1.21'
 folia-supported: true
 author: Cristian
 website: https://github.com/Consterna/sovereign-seasons
