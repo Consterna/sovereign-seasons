@@ -55,3 +55,6 @@ El bot de `tools/e2e` no piensa en estos casos por su cuenta; hay que probarlos 
 Si desactivaste algo para estas pruebas, no olvides volver a poner `enabled: true` (y reiniciar si corresponde) antes de seguir con el resto de las comprobaciones.
 
 Si algo no se ve como dice la tabla, anota el número de la prueba y lo que viste, y lo revisamos.
+
+Esta guía es para un solo jugador. Para los casos donde importa que haya dos a la vez (aislamiento
+de estado por jugador/mundo/chunk/aldeano), sigue [MULTIPLAYER_CHECKS.md](MULTIPLAYER_CHECKS.md).

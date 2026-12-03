@@ -102,4 +102,5 @@ El mundo se borra en cada pasada porque el bot reaparece donde se desconectó y 
 
 ## Lo que no cubre
 - **Lo visual (escarcha en pantalla, colores, tooltips):** sigue la guía [MANUAL_CHECKS.md](MANUAL_CHECKS.md) con tu propio cliente.
+- **Dos jugadores a la vez:** el bot juega solo. Sigue [MULTIPLAYER_CHECKS.md](MULTIPLAYER_CHECKS.md) con 2 clientes (o 1 cliente + un segundo bot) para los casos de aislamiento de estado por jugador/mundo/chunk/aldeano.
 - **El bot en Paper 26.3:** espera a que Mineflayer soporte ese protocolo. Mientras tanto, solo hay prueba de humo por consola.
