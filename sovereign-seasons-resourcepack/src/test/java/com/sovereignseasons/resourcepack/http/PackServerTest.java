@@ -79,6 +79,10 @@ class PackServerTest {
         HttpURLConnection query = open("/sovereignseasons/sovereign-seasons-base.zip?v=2", "GET");
         try {
             assertThat(query.getResponseCode()).isEqualTo(200);
+            // Read the whole body before disconnecting, so closing early can never cut the server off mid-response
+            try (InputStream body = query.getInputStream()) {
+                assertThat(body.readAllBytes()).isEqualTo(ZIP);
+            }
         } finally {
             query.disconnect();
         }
