@@ -31,4 +31,27 @@ El bot no puede *ver* la pantalla. Esta guía sirve para comprobar a ojo lo visu
 | 14 | Caja con modelo | `/give @s carrot 9`, agáchate y haz clic derecho al aire | La caja se ve como una caja de madera con zanahorias en la tapa, no como un barril. |
 | 15 | Icono de estación | `/season hud` | En la BossBar, el icono de la estación (una hoja en otoño) delante del nombre. |
 
+## 3. Casos límite (invernadero, bodega, módulos desactivados, mundos sin estación)
+
+El bot de `tools/e2e` no piensa en estos casos por su cuenta; hay que probarlos a mano. Sigue en el mismo servidor de pruebas.
+
+| # | Prueba | Comandos (en el chat del juego, o en la consola donde se indique) | Qué deberías ver |
+|---|---|---|---|
+| 16 | Techo de invernadero con un hueco | Techo de cristal sobre el cultivo con un hueco de 1 bloque; `/season greenhouse` parado sobre el cultivo | Debería decir que **no** es invernadero (el hueco rompe el techo). Tapa el hueco y repite: ahora sí debería contar. |
+| 17 | Techo con bloque transparente no-cristal | El mismo techo, pero con hielo u hojas en vez de cristal | No debería contar como invernadero: `greenhouse.require-glass-ceiling` exige cristal de verdad, no cualquier bloque transparente. |
+| 18 | Invernadero a caballo entre dos chunks | Construye el invernadero cruzando el límite de un chunk (activa las líneas de chunk con F3+G) | Debería detectarse igual que uno dentro de un solo chunk, sin errores en la consola del servidor. |
+| 19 | Invernadero bajo tierra, sin ver el cielo | Techo de cristal sobre el cultivo, pero con más bloques sólidos encima del cristal (no se ve el cielo desde ahí) | Observa si cuenta como invernadero o no y anótalo — es un caso límite real que conviene confirmar a ojo antes de asumir nada. |
+| 20 | Invernadero cerca del límite de altura del mundo | Cultivo y techo de cristal cerca de Y=319 (el límite del mundo) | No debería haber ningún error en la consola al evaluarlo (el escaneo del techo no debe salirse del mundo). |
+| 21 | Bodega con la puerta abierta | Bodega sin luz del cielo con una puerta normal; ábrela y déjala abierta; `/pantry cellar` parado dentro | Observa si sigue contando como bodega fría con la puerta abierta y anótalo. |
+| 22 | Bodega de dos niveles | Dos bodegas sin luz del cielo, una debajo de la otra; `/pantry cellar` en cada nivel | Ambos niveles deberían detectarse como bodega fría cada uno por su cuenta. |
+| 23 | Desactivar el invernadero (core) | `greenhouse.enabled: false` en `plugins/SovereignSeasons-Core/config.yml`, luego `/season reload` | Sin errores en consola. `/season greenhouse` debería avisar que el invernadero está desactivado, y los cultivos de invierno deberían pausarse igual que sin invernadero. |
+| 24 | Desactivar la descomposición (pantry) | `decay.enabled: false` en el `config.yml` de Pantry, luego `/pantry reload` | Sin errores en consola. La comida no debería perder frescura con el tiempo; `/pantry inspect` debería decirlo claramente en vez de mostrar datos de descomposición. |
+| 25 | Desactivar la movilidad (logistics) | `mobility.enabled: false`, luego `/logistics reload`; camina por nieve profunda | Sin errores en consola. Ya no deberías recibir Lentitud por la nieve ni el barro. |
+| 26 | Desactivar los precios estacionales (commerce) | `seasonal-prices.enabled: false`, luego `/commerce reload`; comercia con un aldeano en invierno | Sin errores en consola. El precio debería quedarse en el normal de vanilla, sin tachado ni aviso de temporada. |
+| 27 | Desactivar el pack base (resourcepack) | `packs.base: false` en su `config.yml` y **reinicia el servidor** (este módulo no tiene recarga en caliente) | Al entrar no debería ofrecerse ningún pack; `/seasonpack status` debería confirmar que el pack base está desactivado. |
+| 28 | Nether sin estación | Viaja al Nether con los módulos activos en el overworld; `/season hud` | El HUD no debería mostrar ninguna estación (el Nether no está en `calendar.enabled-worlds`); comida, movilidad y comercio deberían seguir usando solo temperatura, sin nada raro. |
+| 29 | End sin estación | Viaja al End; `/season hud` y `/season info` | Igual que el Nether: sin estación, sin errores, sin HUD de estación. |
+
+Si desactivaste algo para estas pruebas, no olvides volver a poner `enabled: true` (y reiniciar si corresponde) antes de seguir con el resto de las comprobaciones.
+
 Si algo no se ve como dice la tabla, anota el número de la prueba y lo que viste, y lo revisamos.
