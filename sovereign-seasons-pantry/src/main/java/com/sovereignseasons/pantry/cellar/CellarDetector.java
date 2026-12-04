@@ -188,8 +188,10 @@ public class CellarDetector {
         if (data instanceof Openable openable) {
             return openable.isOpen();
         }
+        // A solid partial block (slab, stair, iron bars, glass...) isn't "occluding" either, but it's still
+        // a wall for this search: only real air (and an open opening, handled above) lets the search through.
         Material type = block.getType();
-        return type != null && !type.isOccluding();
+        return type != null && type.isAir();
     }
 
     private boolean isExposedToSky(World world, int x, int y, int z) {

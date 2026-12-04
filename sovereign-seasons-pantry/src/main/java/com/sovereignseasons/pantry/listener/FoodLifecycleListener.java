@@ -36,6 +36,7 @@ import org.bukkit.SoundCategory;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockState;
 import org.bukkit.block.data.Levelled;
+import org.bukkit.block.data.Openable;
 import org.bukkit.event.block.Action;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.EquipmentSlot;
@@ -269,6 +270,21 @@ public class FoodLifecycleListener implements Listener {
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
     public void onBlockPlace(BlockPlaceEvent event) {
         cellarDetector.invalidateAround(event.getBlock().getLocation());
+    }
+
+    /**
+     * Opening or closing a door, trapdoor or gate changes whether a cellar behind it has a real path to the
+     * sky, but it is neither a block place nor a block break: it needs its own cache invalidation.
+     */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onToggleOpening(PlayerInteractEvent event) {
+        if (event.getAction() != Action.RIGHT_CLICK_BLOCK) {
+            return;
+        }
+        Block block = event.getClickedBlock();
+        if (block != null && block.getBlockData() instanceof Openable) {
+            cellarDetector.invalidateAround(block.getLocation());
+        }
     }
 
     @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)

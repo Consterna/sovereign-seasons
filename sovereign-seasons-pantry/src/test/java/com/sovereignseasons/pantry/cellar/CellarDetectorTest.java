@@ -54,6 +54,15 @@ class CellarDetectorTest {
         return x + "," + y + "," + z;
     }
 
+    private static int[] parseKey(String key) {
+        try {
+            String[] parts = key.split(",");
+            return new int[]{Integer.parseInt(parts[0]), Integer.parseInt(parts[1]), Integer.parseInt(parts[2])};
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
+
     @BeforeEach
     void setup() {
         config = new PantryConfig(null);
@@ -134,6 +143,26 @@ class CellarDetectorTest {
         CellarReport report = new CellarDetector(config).inspect(new Location(world, 0, 64, 0));
         assertThat(report.cellar()).isFalse();
         assertThat(report.failureReason()).contains("paso abierto");
+    }
+
+    @Test
+    @DisplayName("A solid non-occluding block (slab, stair, bars) seals the search just like a full block")
+    void solidNonOccludingBlockShouldSealCellar() {
+        // Same shape as the open-neighbour test, but the +x side is a slab instead of a gap: still a wall
+        Map<String, Material> sealedWithSlab = new HashMap<>();
+        sealedWithSlab.put(key(1, 64, 0), Material.STONE_SLAB);
+        sealedWithSlab.put(key(-1, 64, 0), Material.STONE);
+        sealedWithSlab.put(key(0, 65, 0), Material.STONE);
+        sealedWithSlab.put(key(0, 63, 0), Material.STONE);
+        sealedWithSlab.put(key(0, 64, 1), Material.STONE);
+        sealedWithSlab.put(key(0, 64, -1), Material.STONE);
+
+        World world = worldFor(sealedWithSlab, Map.of());
+        PantryConfig deepConfig = new PantryConfig(null);
+        deepConfig.setDeepY(70); // isolates the sky-leak mechanism from the roof/depth requirement
+        CellarReport report = new CellarDetector(deepConfig).inspect(new Location(world, 0, 64, 0));
+        assertThat(report.cellar()).isTrue();
+        assertThat(report.failureReason()).isNull();
     }
 
     @Test
@@ -279,9 +308,9 @@ class CellarDetectorTest {
                         int cz = (int) args[1];
                         int highest = -64;
                         for (Map.Entry<String, Material> entry : placedBlocks.entrySet()) {
-                            String[] parts = entry.getKey().split(",");
-                            if (Integer.parseInt(parts[0]) == cx && Integer.parseInt(parts[2]) == cz) {
-                                highest = Math.max(highest, Integer.parseInt(parts[1]));
+                            int[] pos = parseKey(entry.getKey());
+                            if (pos != null && pos[0] == cx && pos[2] == cz) {
+                                highest = Math.max(highest, pos[1]);
                             }
                         }
                         yield highest;

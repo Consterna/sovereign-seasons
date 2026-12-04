@@ -76,10 +76,9 @@ class GreenhouseDetectorTest {
                         int z = (int) args[1];
                         int highest = -64;
                         for (Map.Entry<String, Material> entry : worldBlocks.entrySet()) {
-                            String[] parts = entry.getKey().split(",");
-                            if (Integer.parseInt(parts[0]) == x && Integer.parseInt(parts[2]) == z
-                                    && entry.getValue() != Material.AIR) {
-                                highest = Math.max(highest, Integer.parseInt(parts[1]));
+                            int[] pos = parseKey(entry.getKey());
+                            if (pos != null && pos[0] == x && pos[2] == z && entry.getValue() != Material.AIR) {
+                                highest = Math.max(highest, pos[1]);
                             }
                         }
                         yield highest;
@@ -93,6 +92,15 @@ class GreenhouseDetectorTest {
 
     private String posKey(int x, int y, int z) {
         return x + "," + y + "," + z;
+    }
+
+    private static int[] parseKey(String key) {
+        try {
+            String[] parts = key.split(",");
+            return new int[]{Integer.parseInt(parts[0]), Integer.parseInt(parts[1]), Integer.parseInt(parts[2])};
+        } catch (NumberFormatException e) {
+            return null;
+        }
     }
 
     private void setBlock(int x, int y, int z, Material mat) {
