@@ -23,7 +23,7 @@ Módulo encargado de la conservación de alimentos y de su descomposición segú
 - **Consecuencias al comer:** Un alimento rancio da *Hambre* durante 10 s. Uno que se está pudriendo da *Hambre II* durante 30 s.
 
 ### 2. Bodegas frías y neveras
-- **Bodega (Cellar):** Un contenedor está en una bodega cuando no le llega luz del cielo a ninguno de sus lados y, además, tiene al menos `3` bloques sólidos encima o está por debajo de `Y=40`. Dentro de una bodega la descomposición va a ×0,5. La bodega no sirve en ambientes *Calurosos*, como un desierto en verano o el Nether.
+- **Bodega (Cellar):** Un contenedor está en una bodega cuando no hay un camino de aire conectado hasta el cielo real a ningún lado y, además, tiene al menos `3` bloques sólidos encima o está por debajo de `Y=40`. Una puerta, trampilla o portón cerrado cuenta como pared (aunque en Minecraft esos bloques no bloquean la luz real, abiertos o cerrados); uno abierto cuenta como paso libre. Dentro de una bodega la descomposición va a ×0,5. La bodega no sirve en ambientes *Calurosos*, como un desierto en verano o el Nether.
 - **Nevera:** Si hay hielo, hielo compacto, hielo azul o bloques de nieve a 2 bloques o menos del contenedor, la descomposición se multiplica además por ×0,5.
 - **Caché espacial LRU:** Las evaluaciones se guardan durante 60 s y se invalidan al instante cuando se pone o se rompe un bloque cerca o en la columna superior.
 

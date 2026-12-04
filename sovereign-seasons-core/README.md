@@ -23,7 +23,7 @@ Este módulo gestiona el calendario estacional en días de juego, implementa las
 
 ### 3. Detección Inteligente de Invernaderos (Greenhouse)
 Un bloque se considera protegido dentro de un invernadero si cumple dos condiciones simultáneas:
-1. **Techo de cristal vertical:** Búsqueda directa hacia arriba (hasta `16` bloques) de cristal transparente o tintado (`GLASS`, `TINTED_GLASS`, paneles de colores), sin obstrucciones sólidas interpuestas (incluyendo losas, escaleras o muros).
+1. **Techo de cristal vertical:** Búsqueda directa hacia arriba (hasta `16` bloques) de cristal transparente o tintado (`GLASS`, `TINTED_GLASS`, paneles de colores), sin obstrucciones sólidas interpuestas (incluyendo losas, escaleras o muros) y con cielo real encima: un cristal enterrado bajo otro bloque sólido no cuenta, pero la búsqueda sigue hacia arriba por si hay otra capa de cristal que sí lo tenga.
 2. **Fuente de calor encendida:** Búsqueda en un radio cúbico de `4` bloques de calor activo: fogatas encendidas (no anegadas por agua), fuegos normales o de almas, hornos/ahumadores, antorchas, faroles, bloques de magma o calderos con lava.
 - **Caché Espacial LRU de Alto Rendimiento:**
   - Capacidad máxima de 10.000 posiciones con tiempo de expiración (TTL de 30 segundos).

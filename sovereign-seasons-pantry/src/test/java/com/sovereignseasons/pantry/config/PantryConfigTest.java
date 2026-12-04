@@ -69,6 +69,7 @@ class PantryConfigTest {
         assertThat(config.getShelfLifeTable()).isEqualTo(defaults.getShelfLifeTable());
         assertThat(config.getSmokedMultiplier()).isEqualTo(0.25);
         assertThat(config.getMinRoofBlocks()).isEqualTo(3);
+        assertThat(config.getOpeningSearchLimit()).isEqualTo(512);
         assertThat(new File(tempDir, "config.yml")).exists();
     }
 
@@ -93,6 +94,7 @@ class PantryConfigTest {
                   min-roof-blocks: 0
                   ice-radius: 50
                   deep-y: -1000
+                  opening-search-limit: 999999
                 preservation:
                   smoked-multiplier: .nan
                 consumption:
@@ -109,6 +111,7 @@ class PantryConfigTest {
         assertThat(config.getMinRoofBlocks()).isEqualTo(1);
         assertThat(config.getIceRadius()).isEqualTo(8);
         assertThat(config.getDeepY()).isEqualTo(-64);
+        assertThat(config.getOpeningSearchLimit()).isEqualTo(8192);
         assertThat(config.getSmokedMultiplier()).isEqualTo(0.25);
         assertThat(config.getStaleHungerSeconds()).isZero();
     }

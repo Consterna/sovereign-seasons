@@ -7,6 +7,12 @@ y este proyecto se adhiere a [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+### Corregido
+- **`/season greenhouse`** avisaba con un escaneo real (como si el sistema estuviera activo) incluso con `greenhouse.enabled: false`. Ahora avisa que está desactivado.
+- **Invernadero bajo tierra:** un techo de cristal enterrado bajo un bloque sólido contaba como válido porque solo se comprobaba que no hubiera obstrucción entre el cultivo y el cristal, no que el cristal mismo viera el cielo. Ahora exige cielo real por encima del cristal (`world.getHighestBlockYAt`), y si no lo tiene sigue buscando una capa más arriba que sí lo tenga.
+- **Bodega con puerta, trampilla o portón:** Minecraft no bloquea la luz real del cielo a través de esos bloques, estén abiertos o cerrados, así que una bodega con uno de camino a una zona con cielo abierto nunca se detectaba como válida. La detección ahora recorre el aire conectado tratando uno cerrado como pared y uno abierto como paso libre, en vez de fiarse de la luz real muestreada.
+- **`/pantry inspect`** y **`/seasonpack status`** mostraban un mensaje genérico ("aún sin registrar" / "pendiente") cuando su módulo estaba desactivado, en vez de decirlo explícitamente.
+
 ## [1.1.0] - 2026-10-29
 
 ### Añadido
