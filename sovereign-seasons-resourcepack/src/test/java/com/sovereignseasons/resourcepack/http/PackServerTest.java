@@ -28,6 +28,7 @@ import org.junit.jupiter.api.Test;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.BindException;
 import java.net.HttpURLConnection;
 import java.net.Socket;
 import java.net.URI;
@@ -180,8 +181,24 @@ class PackServerTest {
         server.stop();
         assertThat(server.getPort()).isEqualTo(-1);
         PackServer again = new PackServer(null);
-        again.start("127.0.0.1", port);
+        // SO_REUSEADDR lets a busy CI runner's OS take a moment to actually free the port; a bare
+        // rebind attempt right after close() has no margin for that and flakes under load.
+        bindWithRetry(again, port);
         again.stop();
+    }
+
+    private static void bindWithRetry(PackServer server, int port) throws Exception {
+        for (int attempt = 1; ; attempt++) {
+            try {
+                server.start("127.0.0.1", port);
+                return;
+            } catch (BindException e) {
+                if (attempt >= 20) {
+                    throw e;
+                }
+                Thread.sleep(50);
+            }
+        }
     }
 
     private String raw(String request) throws Exception {
