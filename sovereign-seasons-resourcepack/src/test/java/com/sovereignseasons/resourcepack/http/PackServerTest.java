@@ -76,7 +76,21 @@ class PackServerTest {
         HttpURLConnection head = open("/sovereignseasons/sovereign-seasons-base.zip", "HEAD");
         assertThat(head.getResponseCode()).isEqualTo(200);
         assertThat(head.getContentLengthLong()).isEqualTo(ZIP.length);
-        assertThat(open("/sovereignseasons/sovereign-seasons-base.zip?v=2", "GET").getResponseCode()).isEqualTo(200);
+        HttpURLConnection query = open("/sovereignseasons/sovereign-seasons-base.zip?v=2", "GET");
+        try {
+            assertThat(query.getResponseCode()).isEqualTo(200);
+            // Read the whole body before disconnecting, so closing early can never cut the server off mid-response
+            try (InputStream body = query.getInputStream()) {
+                assertThat(body.readAllBytes()).isEqualTo(ZIP);
+            }
+        } finally {
+            query.disconnect();
+        }
+        // The server counts a download only once the response is fully written, so the client can get its bytes
+        // a moment before the counter moves: wait for it (bounded), then require the exact count
+        for (int i = 0; i < 250 && server.getServedCount() < 3; i++) {
+            Thread.sleep(20);
+        }
         assertThat(server.getServedCount()).isEqualTo(3);
     }
 
@@ -93,6 +107,12 @@ class PackServerTest {
         }
         assertThat(post.getResponseCode()).isEqualTo(405);
         assertThat(raw("NONSENSE\r\n\r\n")).startsWith("HTTP/1.1 400");
+        // A handler leaves the open connections only after it would have counted a download, so once they are all
+        // gone a late count can no longer slip past the check below
+        for (int i = 0; i < 250 && server.getOpenConnections() > 0; i++) {
+            Thread.sleep(20);
+        }
+        assertThat(server.getOpenConnections()).isZero();
         assertThat(server.getServedCount()).isZero();
     }
 
