@@ -71,6 +71,19 @@ class GreenhouseDetectorTest {
                         int z = (int) args[2];
                         yield createMockBlock(mockWorld, x, y, z);
                     }
+                    case "getHighestBlockYAt" -> {
+                        int x = (int) args[0];
+                        int z = (int) args[1];
+                        int highest = -64;
+                        for (Map.Entry<String, Material> entry : worldBlocks.entrySet()) {
+                            String[] parts = entry.getKey().split(",");
+                            if (Integer.parseInt(parts[0]) == x && Integer.parseInt(parts[2]) == z
+                                    && entry.getValue() != Material.AIR) {
+                                highest = Math.max(highest, Integer.parseInt(parts[1]));
+                            }
+                        }
+                        yield highest;
+                    }
                     case "hashCode" -> worldUid.hashCode();
                     case "equals" -> args[0] == proxy;
                     default -> null;
@@ -253,5 +266,43 @@ class GreenhouseDetectorTest {
         assertThat(report.isGreenhouse()).isFalse();
         assertThat(report.glassCeilingValid()).isFalse();
         assertThat(report.failureReason()).contains("Obstrucción sólida (STONE_SLAB)");
+    }
+
+    @Test
+    @DisplayName("Fails greenhouse detection when a solid block buries the glass roof underground")
+    void shouldFailWhenGlassHasNoRealSkyAccess() {
+        GreenhouseDetector detector = new GreenhouseDetector(config);
+        Location cropLoc = new Location(mockWorld, 10, 64, 10);
+
+        // Glass at Y=68, but buried under solid stone further up the same column: never sees the sky
+        setBlock(10, 68, 10, Material.GLASS);
+        setBlock(10, 75, 10, Material.STONE);
+        setCampfire(11, 64, 10, true);
+
+        assertThat(detector.isGreenhouse(cropLoc)).isFalse();
+
+        GreenhouseReport report = detector.inspect(cropLoc);
+        assertThat(report.isGreenhouse()).isFalse();
+        assertThat(report.glassCeilingValid()).isFalse();
+        assertThat(report.failureReason()).contains("Obstrucción sólida (STONE)");
+    }
+
+    @Test
+    @DisplayName("Skips a buried glass layer and accepts a higher, truly sky-exposed one")
+    void shouldAcceptHigherSkyExposedGlassLayer() {
+        GreenhouseDetector detector = new GreenhouseDetector(config);
+        Location cropLoc = new Location(mockWorld, 10, 64, 10);
+
+        // Lower glass at Y=68 is shadowed by the upper one at Y=72, which is the true roof
+        setBlock(10, 68, 10, Material.GLASS);
+        setBlock(10, 72, 10, Material.GLASS);
+        setCampfire(11, 64, 10, true);
+
+        assertThat(detector.isGreenhouse(cropLoc)).isTrue();
+
+        GreenhouseReport report = detector.inspect(cropLoc);
+        assertThat(report.isGreenhouse()).isTrue();
+        assertThat(report.glassCeilingValid()).isTrue();
+        assertThat(report.distanceToCeiling()).isEqualTo(8);
     }
 }

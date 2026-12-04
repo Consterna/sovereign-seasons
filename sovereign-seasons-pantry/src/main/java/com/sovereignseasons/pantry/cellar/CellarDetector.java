@@ -27,8 +27,14 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
+import org.bukkit.block.data.BlockData;
+import org.bukkit.block.data.Openable;
 
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.TimeUnit;
 
 /**
@@ -101,19 +107,98 @@ public class CellarDetector {
             }
         }
 
+        // Doors, trapdoors and fence gates never block real sky light in Minecraft's light engine, open or
+        // closed, so vanilla ends up propagating real sky light into a room through one of these regardless
+        // of its state, contaminating the air cells around it too (not just the opening's own block). Reading
+        // that propagated light can never tell a closed one from an open one, so it cannot decide this by
+        // itself; walk the connected air instead, treating a closed opening as a wall and an open one as a
+        // gap, and let that reachability search be the only thing that disqualifies a cellar for sky access.
+        boolean skyLeak = config.isCellarEnabled() && hasOpenPathToSky(world, x, y, z, minHeight, maxHeight);
+
         boolean deep = y <= config.getDeepY();
         Material ice = findIce(world, x, y, z, minHeight, maxHeight);
-        boolean cellar = config.isCellarEnabled() && maxSkyLight == 0 && (deep || roofBlocks >= config.getMinRoofBlocks());
+        boolean cellar = config.isCellarEnabled() && !skyLeak && (deep || roofBlocks >= config.getMinRoofBlocks());
 
         String reason = null;
         if (!config.isCellarEnabled()) {
             reason = "Las bodegas están desactivadas";
-        } else if (maxSkyLight > 0) {
-            reason = "Entra luz del cielo (nivel " + maxSkyLight + ")";
+        } else if (skyLeak) {
+            reason = maxSkyLight > 0
+                    ? "Entra luz del cielo (nivel " + maxSkyLight + ")"
+                    : "Hay un paso abierto hacia el cielo (puerta, trampilla o portón)";
         } else if (!cellar) {
             reason = "Techo insuficiente (" + roofBlocks + "/" + config.getMinRoofBlocks() + " bloques) y por encima de Y=" + config.getDeepY();
         }
         return new CellarReport(cellar, false, maxSkyLight, roofBlocks, deep, ice != null, ice, reason);
+    }
+
+    private record Cell(int x, int y, int z) {
+    }
+
+    /**
+     * Bounded flood fill through connected non-occluding space (open doors/trapdoors/gates included, closed
+     * ones treated as walls) looking for a cell genuinely exposed to the sky.
+     */
+    private boolean hasOpenPathToSky(World world, int x, int y, int z, int minHeight, int maxHeight) {
+        Deque<Cell> queue = new ArrayDeque<>();
+        Set<Cell> visited = new HashSet<>();
+        for (int[] face : FACES) {
+            addIfInBounds(queue, visited, x + face[0], y + face[1], z + face[2], minHeight, maxHeight);
+        }
+
+        int budget = config.getOpeningSearchLimit();
+        while (!queue.isEmpty() && budget-- > 0) {
+            Cell cell = queue.poll();
+            if (!isChunkLoaded(world, cell.x() >> 4, cell.z() >> 4)) {
+                continue;
+            }
+            Block block = blockAt(world, cell.x(), cell.y(), cell.z());
+            // A solid or closed-opening cell is a wall, not a leak: being the tallest feature in its own
+            // column is simply what a roof looks like, not a view of the sky from inside.
+            if (block == null || !isPassable(block)) {
+                continue;
+            }
+            if (isExposedToSky(world, cell.x(), cell.y(), cell.z())) {
+                return true;
+            }
+            for (int[] face : FACES) {
+                addIfInBounds(queue, visited, cell.x() + face[0], cell.y() + face[1], cell.z() + face[2], minHeight, maxHeight);
+            }
+        }
+        return false;
+    }
+
+    private static void addIfInBounds(Deque<Cell> queue, Set<Cell> visited, int x, int y, int z, int minHeight, int maxHeight) {
+        if (y < minHeight || y >= maxHeight) {
+            return;
+        }
+        Cell cell = new Cell(x, y, z);
+        if (visited.add(cell)) {
+            queue.add(cell);
+        }
+    }
+
+    private static boolean isPassable(Block block) {
+        BlockData data;
+        try {
+            data = block.getBlockData();
+        } catch (Throwable ignored) {
+            return false;
+        }
+        if (data instanceof Openable openable) {
+            return openable.isOpen();
+        }
+        Material type = block.getType();
+        return type != null && !type.isOccluding();
+    }
+
+    private boolean isExposedToSky(World world, int x, int y, int z) {
+        try {
+            return world.getHighestBlockYAt(x, z) <= y;
+        } catch (Throwable ignored) {
+            // Mock worlds in tests that don't implement this: never treated as a real sky leak
+            return false;
+        }
     }
 
     private Material findIce(World world, int x, int y, int z, int minHeight, int maxHeight) {

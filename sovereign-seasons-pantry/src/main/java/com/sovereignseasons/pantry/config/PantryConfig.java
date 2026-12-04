@@ -68,6 +68,7 @@ public class PantryConfig {
     private final Set<Material> iceMaterials = EnumSet.noneOf(Material.class);
     private int cellarCacheTtlSeconds = 60;
     private int cellarCacheMaxSize = 5000;
+    private int openingSearchLimit = 512;
 
     // Preservation
     private double smokedMultiplier = 0.25;
@@ -241,6 +242,7 @@ public class PantryConfig {
         }
         this.cellarCacheTtlSeconds = Math.max(1, Math.min(86400, config.getInt("cellar.cache-ttl-seconds", 60)));
         this.cellarCacheMaxSize = Math.max(100, Math.min(1_000_000, config.getInt("cellar.cache-max-size", 5000)));
+        setOpeningSearchLimit(config.getInt("cellar.opening-search-limit", 512));
 
         // Preservation
         setSmokedMultiplier(config.getDouble("preservation.smoked-multiplier", 0.25));
@@ -368,6 +370,9 @@ public class PantryConfig {
 
     public int getCellarCacheTtlSeconds() { return cellarCacheTtlSeconds; }
     public int getCellarCacheMaxSize() { return cellarCacheMaxSize; }
+
+    public int getOpeningSearchLimit() { return openingSearchLimit; }
+    public void setOpeningSearchLimit(int limit) { this.openingSearchLimit = Math.max(16, Math.min(8192, limit)); }
 
     public double getSmokedMultiplier() { return smokedMultiplier; }
     public void setSmokedMultiplier(double multiplier) { this.smokedMultiplier = sanitizeMultiplier(multiplier, 0.25, 1.0); }

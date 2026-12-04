@@ -189,6 +189,11 @@ public class SeasonCommand implements CommandExecutor, TabCompleter {
             return;
         }
 
+        if (!config.isGreenhouseEnabled()) {
+            sendMsg(sender, "<yellow>El sistema de invernaderos está desactivado en este servidor.</yellow>");
+            return;
+        }
+
         Location playerLoc = player.getLocation();
         Location loc = new Location(player.getWorld(), playerLoc.getBlockX(), playerLoc.getBlockY(), playerLoc.getBlockZ());
         GreenhouseReport report = greenhouseService.inspect(loc);

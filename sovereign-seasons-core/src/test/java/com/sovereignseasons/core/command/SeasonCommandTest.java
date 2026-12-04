@@ -210,6 +210,18 @@ class SeasonCommandTest {
     }
 
     @Test
+    @DisplayName("/season greenhouse warns instead of scanning when greenhouses are disabled")
+    void shouldWarnWhenGreenhouseSystemDisabled() {
+        config.setGreenhouseEnabled(false);
+        SeasonCommand cmd = new SeasonCommand(config, mockSeasonService, mockGreenhouseService, tempDir);
+        Player player = createMockPlayer(true);
+
+        cmd.onCommand(player, createDummyCommand(), "season", new String[]{"greenhouse"});
+        assertThat(sentMessages.stream().anyMatch(msg -> msg.contains("desactivado"))).isTrue();
+        assertThat(sentMessages.stream().anyMatch(msg -> msg.contains("Diagnóstico de Invernadero"))).isFalse();
+    }
+
+    @Test
     @DisplayName("Tab completion filters subcommands and seasons properly")
     void shouldProvideAccurateTabCompletions() {
         SeasonCommand cmd = new SeasonCommand(config, mockSeasonService, mockGreenhouseService, tempDir);

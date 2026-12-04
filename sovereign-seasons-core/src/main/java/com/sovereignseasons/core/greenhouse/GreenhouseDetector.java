@@ -158,11 +158,16 @@ public class GreenhouseDetector implements GreenhouseService {
                 Material type = blockAbove.getType();
 
                 if (config.getAllowedGlassMaterials().contains(type)) {
-                    glassValid = true;
-                    glassLoc = blockAbove.getLocation();
-                    glassMat = type;
-                    distanceToCeiling = y - baseY;
-                    break;
+                    // A glass block with something taller above it (within this same column) never actually
+                    // sees the sky; keep scanning in case a higher, truly exposed glass layer exists.
+                    if (getHighestBlockYSafely(world, baseX, baseZ) <= y) {
+                        glassValid = true;
+                        glassLoc = blockAbove.getLocation();
+                        glassMat = type;
+                        distanceToCeiling = y - baseY;
+                        break;
+                    }
+                    continue;
                 }
 
                 // If block is solid (slabs, stairs, full cubes, etc.) or occluding, it obstructs the roof
@@ -265,6 +270,15 @@ public class GreenhouseDetector implements GreenhouseService {
             return world.getMaxHeight();
         } catch (Throwable ignored) {
             return 320;
+        }
+    }
+
+    private int getHighestBlockYSafely(World world, int x, int z) {
+        try {
+            return world.getHighestBlockYAt(x, z);
+        } catch (Throwable ignored) {
+            // Assume open sky for mock worlds in tests that don't implement this
+            return Integer.MIN_VALUE;
         }
     }
 
