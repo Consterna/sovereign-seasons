@@ -33,8 +33,8 @@ Sovereign Seasons 为游戏增加**难度与规划**，但不会把 Minecraft �
 
 | 模块 | 类型 | 说明 | 状态 |
 |---|---|---|---|
-| [**`sovereign-seasons-core`**](sovereign-seasons-core/README.md) | Paper/Folia 插件 | 核心引擎：游戏日历、冬季与温室、季节温度、适宜气候的作物、季节性降雨与动物、轻度寒冷/炎热、HUD 以及公共 API。 | **v1.1.0（173 项测试 / 100%）** |
-| [**`sovereign-seasons-pantry`**](sovereign-seasons-pantry/README.md) | Paper/Folia 插件 | 食物随温度和季节腐败、冷藏地窖、冰箱、木桶、熏制、腐肉堆肥与提醒。 | **v1.0.0（44 项测试 / 100%）** |
+| [**`sovereign-seasons-core`**](sovereign-seasons-core/README.md) | Paper/Folia 插件 | 核心引擎：游戏日历、冬季与温室、季节温度、适宜气候的作物、季节性降雨与动物、轻度寒冷/炎热、HUD 以及公共 API。 | **v1.1.0（176 项测试 / 100%）** |
+| [**`sovereign-seasons-pantry`**](sovereign-seasons-pantry/README.md) | Paper/Folia 插件 | 食物随温度和季节腐败、冷藏地窖、冰箱、木桶、熏制、腐肉堆肥与提醒。 | **v1.0.0（48 项测试 / 100%）** |
 | [**`sovereign-seasons-logistics`**](sovereign-seasons-logistics/README.md) | Paper/Folia 插件 | 季节性积雪与泥泞、道路、暴风雪、冰冻湖泊、散装箱与负重。 | **v1.0.0（30 项测试 / 100%）** |
 | [**`sovereign-seasons-commerce`**](sovereign-seasons-commerce/README.md) | Paper/Folia 插件 | 以绿宝石和村民为基础的季节经济：按季节定价、流浪商人集市、拒收腐败食物，以及批量收购箱子。 | **v1.0.0（20 项测试 / 100%）** |
 | [**`sovereign-seasons-resourcepack`**](sovereign-seasons-resourcepack/README.md) | Paper/Folia 插件 + 资源包 | 随季节变化的草与树叶颜色、箱子的专属模型和季节图标；由插件托管并发送资源包。 | **v1.0.0（20 项测试 / 100%）** |
@@ -156,7 +156,7 @@ Sovereign Seasons 为游戏增加**难度与规划**，但不会把 Minecraft �
 项目使用 Java 21 和独立的 Gradle Wrapper：
 
 ```bash
-# 运行全部单元测试（287 项自动化测试：173 core + 44 pantry + 30 logistics + 20 commerce + 20 resourcepack）
+# 运行全部单元测试（294 项自动化测试：176 core + 48 pantry + 30 logistics + 20 commerce + 20 resourcepack）
 ./gradlew test
 
 # 构建包含重定位依赖的最终产物

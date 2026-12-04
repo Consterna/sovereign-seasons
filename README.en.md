@@ -33,8 +33,8 @@ The project is organized as a suite of 5 specialized modules:
 
 | Module | Type | Description | Status |
 |---|---|---|---|
-| [**`sovereign-seasons-core`**](sovereign-seasons-core/README.md) | Paper/Folia plugin | Core engine: in-game day calendar, winter and greenhouses, seasonal temperature, crops with ideal climate, seasonal rain and fauna, mild cold/heat, HUD and public API. | **v1.1.0 (173 tests / 100%)** |
-| [**`sovereign-seasons-pantry`**](sovereign-seasons-pantry/README.md) | Paper/Folia plugin | Food spoilage by temperature and season, cold cellars, fridges, barrels, smoking, rotten-food composting and warnings. | **v1.0.0 (44 tests / 100%)** |
+| [**`sovereign-seasons-core`**](sovereign-seasons-core/README.md) | Paper/Folia plugin | Core engine: in-game day calendar, winter and greenhouses, seasonal temperature, crops with ideal climate, seasonal rain and fauna, mild cold/heat, HUD and public API. | **v1.1.0 (176 tests / 100%)** |
+| [**`sovereign-seasons-pantry`**](sovereign-seasons-pantry/README.md) | Paper/Folia plugin | Food spoilage by temperature and season, cold cellars, fridges, barrels, smoking, rotten-food composting and warnings. | **v1.0.0 (48 tests / 100%)** |
 | [**`sovereign-seasons-logistics`**](sovereign-seasons-logistics/README.md) | Paper/Folia plugin | Seasonal snow and mud, roads, blizzards, frozen lakes, bulk crates and carry weight. | **v1.0.0 (30 tests / 100%)** |
 | [**`sovereign-seasons-commerce`**](sovereign-seasons-commerce/README.md) | Paper/Folia plugin | Seasonal economy with emeralds and villagers: prices by season, wandering trader fairs, rotten food refused and bulk selling of crates. | **v1.0.0 (20 tests / 100%)** |
 | [**`sovereign-seasons-resourcepack`**](sovereign-seasons-resourcepack/README.md) | Paper/Folia plugin + Resource Pack | Seasonal grass and leaf colors, a custom model for crates and season icons; the plugin hosts and sends the packs. | **v1.0.0 (20 tests / 100%)** |
@@ -156,7 +156,7 @@ No other dependencies are needed: FoliaLib is bundled and relocated inside each 
 The project uses Java 21 and a self-contained Gradle Wrapper:
 
 ```bash
-# Run all unit tests (287 automated tests: 173 core + 44 pantry + 30 logistics + 20 commerce + 20 resourcepack)
+# Run all unit tests (294 automated tests: 176 core + 48 pantry + 30 logistics + 20 commerce + 20 resourcepack)
 ./gradlew test
 
 # Build the final artifact with relocated dependencies

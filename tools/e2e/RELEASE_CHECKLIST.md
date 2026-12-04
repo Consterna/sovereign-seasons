@@ -12,7 +12,7 @@ pescar una regresión que solo aparece en una versión concreta.
 
 | Versión de Paper | Java | Qué correr | Qué esperar |
 |---|---|---|---|
-| **1.21.11** (primaria, la que compila `paper-api`) | 21 | `./gradlew test shadowJar`, `tools/e2e/run-local.sh <server> <java21> 1.21.11 --nature`, los validadores de `tools/resourcepack/`, y el job `smoke-test` de CI (ya corre solo en cada push/PR) | 287/287 tests, 103/103 comprobaciones e2e, 0 errores en los validadores de pack, smoke-test en verde |
+| **1.21.11** (primaria, la que compila `paper-api`) | 21 | `./gradlew test shadowJar`, `tools/e2e/run-local.sh <server> <java21> 1.21.11 --nature`, los validadores de `tools/resourcepack/`, y el job `smoke-test` de CI (ya corre solo en cada push/PR) | 294/294 tests, 103/103 comprobaciones e2e, 0 errores en los validadores de pack, smoke-test en verde |
 | **26.1.2** | 25 | `tools/e2e/run-local.sh <server> <java25> 26.1.2 --nature` | 103/103, sin regresión desde la última vez que se corrió |
 | **26.3** | 25 | El smoke test de consola (automatizado en CI, sin bot) + una pasada manual reducida de la Pasada A de [MANUAL_CHECKS.md](MANUAL_CHECKS.md) con tu propio cliente | Sin errores. Mineflayer todavía no soporta el protocolo de 26.3, así que no hay cobertura de bot ahí — repite este paso manual hasta que lo soporte. |
 
@@ -22,7 +22,7 @@ En orden. Si algo falla, se arregla y se vuelve a empezar desde el paso 1 (o se 
 explícitamente como un problema conocido que se acepta para este release) — nunca se salta un
 paso para "ahorrar tiempo".
 
-1. `./gradlew test` — 287/287 en verde.
+1. `./gradlew test` — 294/294 en verde.
 2. `./gradlew shadowJar` — los 5 jars compilan.
 3. `tools/e2e/run-local.sh <server> <java21> 1.21.11 --nature` — 103/103, sin `ERROR`/`WARN`/`Exception` de los plugins en el log.
 4. Validadores de `tools/resourcepack/` (`PackMetaCheck`, `ClientPackCheck`) contra los packs recién generados — sin excepciones.

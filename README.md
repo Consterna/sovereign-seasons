@@ -31,8 +31,8 @@ El proyecto está organizado en una suite de 5 módulos especializados:
 
 | Módulo | Tipo | Descripción | Estado |
 |---|---|---|---|
-| [**`sovereign-seasons-core`**](sovereign-seasons-core/README.md) | Plugin Paper/Folia | Motor central: calendario de días de juego, invierno e invernaderos, temperatura estacional, cultivos con clima ideal, lluvia y fauna estacional, frío/calor suave, HUD y API pública. | **v1.1.0 (173 tests / 100%)** |
-| [**`sovereign-seasons-pantry`**](sovereign-seasons-pantry/README.md) | Plugin Paper/Folia | Descomposición de alimentos según temperatura/estación, bodegas frías, neveras, barriles, ahumado, compost de comida podrida y avisos. | **v1.0.0 (44 tests / 100%)** |
+| [**`sovereign-seasons-core`**](sovereign-seasons-core/README.md) | Plugin Paper/Folia | Motor central: calendario de días de juego, invierno e invernaderos, temperatura estacional, cultivos con clima ideal, lluvia y fauna estacional, frío/calor suave, HUD y API pública. | **v1.1.0 (176 tests / 100%)** |
+| [**`sovereign-seasons-pantry`**](sovereign-seasons-pantry/README.md) | Plugin Paper/Folia | Descomposición de alimentos según temperatura/estación, bodegas frías, neveras, barriles, ahumado, compost de comida podrida y avisos. | **v1.0.0 (48 tests / 100%)** |
 | [**`sovereign-seasons-logistics`**](sovereign-seasons-logistics/README.md) | Plugin Paper/Folia | Nieve y barro estacionales, caminos, ventiscas, lagos helados, cajas a granel y peso de carga. | **v1.0.0 (30 tests / 100%)** |
 | [**`sovereign-seasons-commerce`**](sovereign-seasons-commerce/README.md) | Plugin Paper/Folia | Economía estacional con esmeraldas y aldeanos: precios por estación, ferias del vendedor ambulante, comida podrida rechazada y venta a granel de cajas. | **v1.0.0 (20 tests / 100%)** |
 | [**`sovereign-seasons-resourcepack`**](sovereign-seasons-resourcepack/README.md) | Plugin Paper/Folia + Resource Pack | Colores de hierba y hojas por estación, modelo propio para las cajas e iconos de estación; el plugin aloja y envía los packs. | **v1.0.0 (20 tests / 100%)** |
@@ -154,7 +154,7 @@ No hacen falta otras dependencias: FoliaLib va incluido y relocalizado dentro de
 El proyecto utiliza Java 21 y Gradle Wrapper autónomo:
 
 ```bash
-# Ejecutar todas las pruebas unitarias (287 tests automatizados: 173 core + 44 pantry + 30 logistics + 20 commerce + 20 resourcepack)
+# Ejecutar todas las pruebas unitarias (294 tests automatizados: 176 core + 48 pantry + 30 logistics + 20 commerce + 20 resourcepack)
 ./gradlew test
 
 # Compilar el artefacto final con dependencias relocalizadas

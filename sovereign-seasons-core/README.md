@@ -162,7 +162,7 @@ temperature:
 
 ## 🧪 Pruebas Unitarias y Calidad
 
-El módulo cuenta con una suite integral de **173 pruebas unitarias y de estrés automatizadas** en 27 clases de prueba con **100% de aprobación**:
+El módulo cuenta con una suite integral de **176 pruebas unitarias y de estrés automatizadas** en 27 clases de prueba con **100% de aprobación**:
 
 ```bash
 # Ejecutar todas las pruebas unitarias
