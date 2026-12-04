@@ -249,7 +249,9 @@ public class PackDelivery implements Listener {
         }
         PlayerResourcePackStatusEvent.Status base = state.statuses.get(baseId);
         String seasonal = state.seasonal == null ? "ninguno" : state.seasonal;
-        return "base: " + (base == null ? "pendiente" : base.name().toLowerCase(java.util.Locale.ROOT))
+        String baseStatus = !config.isBasePackEnabled() ? "desactivado"
+                : base == null ? "pendiente" : base.name().toLowerCase(java.util.Locale.ROOT);
+        return "base: " + baseStatus
                 + ", estación: " + seasonal + (state.declined ? " (rechazado: no se insiste)" : "");
     }
 

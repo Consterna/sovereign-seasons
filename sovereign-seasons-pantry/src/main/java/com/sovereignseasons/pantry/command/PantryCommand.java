@@ -96,6 +96,10 @@ public class PantryCommand implements CommandExecutor, TabCompleter {
             sendMsg(sender, "<red>No tienes permiso para inspeccionar alimentos.</red>");
             return;
         }
+        if (!config.isDecayEnabled()) {
+            sendMsg(sender, "<yellow>La descomposición de alimentos está desactivada en este servidor.</yellow>");
+            return;
+        }
         if (!(sender instanceof Player player) || tracker == null) {
             sendMsg(sender, "<red>Este comando solo puede ser ejecutado por un jugador en el juego.</red>");
             return;

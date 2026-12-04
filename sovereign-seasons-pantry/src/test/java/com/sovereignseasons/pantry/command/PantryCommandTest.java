@@ -127,6 +127,14 @@ class PantryCommandTest {
     }
 
     @Test
+    @DisplayName("Inspect reports decay being disabled instead of player-only or stale data")
+    void inspectShouldReportDecayDisabled() {
+        config.setDecayEnabled(false);
+        command.onCommand(console, null, "pantry", new String[]{"inspect"});
+        assertThat(lastMessage()).contains("descomposición de alimentos está desactivada");
+    }
+
+    @Test
     @DisplayName("Tab completion filters subcommands and percentages")
     void shouldTabComplete() {
         assertThat(command.onTabComplete(console, null, "pantry", new String[]{""}))

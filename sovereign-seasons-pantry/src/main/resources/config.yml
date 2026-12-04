@@ -102,6 +102,12 @@ cellar:
   cache-ttl-seconds: 60
   cache-max-size: 5000
 
+  # Puertas, trampillas y portones de aldeano no bloquean la luz del cielo en Minecraft ni abiertas ni
+  # cerradas, así que la detección de bodega no puede fiarse de la luz real ahí. En su lugar, recorre el
+  # aire conectado tratando una de estas piezas cerrada como pared y abierta como paso libre, hasta
+  # encontrar o no un bloque con cielo real encima. Tope de celdas a explorar en ese recorrido.
+  opening-search-limit: 512
+
 preservation:
   # Los alimentos sacados de un ahumador (SMOKER) quedan "Ahumados" y se descomponen a este ritmo relativo.
   smoked-multiplier: 0.25

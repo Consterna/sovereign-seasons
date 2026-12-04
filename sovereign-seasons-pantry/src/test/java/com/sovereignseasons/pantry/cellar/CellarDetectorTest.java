@@ -25,6 +25,8 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.World;
 import org.bukkit.block.Block;
+import org.bukkit.block.data.BlockData;
+import org.bukkit.block.data.Openable;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -50,6 +52,15 @@ class CellarDetectorTest {
 
     private static String key(int x, int y, int z) {
         return x + "," + y + "," + z;
+    }
+
+    private static int[] parseKey(String key) {
+        try {
+            String[] parts = key.split(",");
+            return new int[]{Integer.parseInt(parts[0]), Integer.parseInt(parts[1]), Integer.parseInt(parts[2])};
+        } catch (NumberFormatException e) {
+            return null;
+        }
     }
 
     @BeforeEach
@@ -118,14 +129,40 @@ class CellarDetectorTest {
     }
 
     @Test
-    @DisplayName("Sky light reaching any neighbour disqualifies the cellar")
-    void skyLightShouldDisqualify() {
-        roof(0, 0, 65, 5, Material.STONE);
-        skyLight.put(key(1, 64, 0), 7);
-        CellarReport report = detector.inspect(at(0, 64, 0));
+    @DisplayName("A genuinely open neighbour reaching the sky disqualifies the cellar")
+    void openNeighbourShouldDisqualify() {
+        // Every side sealed except the +x neighbour, left as an unmodeled gap straight to the open sky
+        Map<String, Material> sealedExceptGap = new HashMap<>();
+        sealedExceptGap.put(key(-1, 64, 0), Material.STONE);
+        sealedExceptGap.put(key(0, 65, 0), Material.STONE);
+        sealedExceptGap.put(key(0, 63, 0), Material.STONE);
+        sealedExceptGap.put(key(0, 64, 1), Material.STONE);
+        sealedExceptGap.put(key(0, 64, -1), Material.STONE);
+
+        World world = worldFor(sealedExceptGap, Map.of());
+        CellarReport report = new CellarDetector(config).inspect(new Location(world, 0, 64, 0));
         assertThat(report.cellar()).isFalse();
-        assertThat(report.maxSkyLight()).isEqualTo(7);
-        assertThat(report.failureReason()).contains("luz del cielo");
+        assertThat(report.failureReason()).contains("paso abierto");
+    }
+
+    @Test
+    @DisplayName("A solid non-occluding block (slab, stair, bars) seals the search just like a full block")
+    void solidNonOccludingBlockShouldSealCellar() {
+        // Same shape as the open-neighbour test, but the +x side is a slab instead of a gap: still a wall
+        Map<String, Material> sealedWithSlab = new HashMap<>();
+        sealedWithSlab.put(key(1, 64, 0), Material.STONE_SLAB);
+        sealedWithSlab.put(key(-1, 64, 0), Material.STONE);
+        sealedWithSlab.put(key(0, 65, 0), Material.STONE);
+        sealedWithSlab.put(key(0, 63, 0), Material.STONE);
+        sealedWithSlab.put(key(0, 64, 1), Material.STONE);
+        sealedWithSlab.put(key(0, 64, -1), Material.STONE);
+
+        World world = worldFor(sealedWithSlab, Map.of());
+        PantryConfig deepConfig = new PantryConfig(null);
+        deepConfig.setDeepY(70); // isolates the sky-leak mechanism from the roof/depth requirement
+        CellarReport report = new CellarDetector(deepConfig).inspect(new Location(world, 0, 64, 0));
+        assertThat(report.cellar()).isTrue();
+        assertThat(report.failureReason()).isNull();
     }
 
     @Test
@@ -195,6 +232,120 @@ class CellarDetectorTest {
         assertThat(detector.inspect(null).cellar()).isFalse();
         assertThat(detector.inspect(new Location(null, 0, 0, 0)).cellar()).isFalse();
         detector.invalidateAround(null);
+    }
+
+    @Test
+    @DisplayName("A closed door at the end of a sealed corridor keeps the cellar valid")
+    void closedDoorShouldSealCellar() {
+        CellarReport report = evaluateCorridorWithDoor(false);
+        assertThat(report.cellar()).isTrue();
+        assertThat(report.failureReason()).isNull();
+    }
+
+    @Test
+    @DisplayName("An open door leading outside disqualifies the cellar even with zero sampled sky light")
+    void openDoorShouldLeakSky() {
+        CellarReport report = evaluateCorridorWithDoor(true);
+        assertThat(report.cellar()).isFalse();
+        assertThat(report.failureReason()).contains("paso abierto");
+    }
+
+    /**
+     * Builds a sealed 1-wide, 2-tall corridor (floor/ceiling/side walls on every segment) with a single
+     * door at its far end; everything beyond the door is left unmodeled (open sky). The query sits inside
+     * the corridor, deep enough that only the open-path-to-sky check (not roof/depth) can disqualify it.
+     */
+    private CellarReport evaluateCorridorWithDoor(boolean doorOpen) {
+        Map<String, Material> corridorBlocks = new HashMap<>();
+        String doorKeyLower = key(0, 10, -2);
+        String doorKeyUpper = key(0, 11, -2);
+
+        // Corridor cells at z=0 (query's row) and z=-1, sealed on every side except the door at z=-2
+        for (int cz : new int[]{0, -1}) {
+            corridorBlocks.put(key(0, 9, cz), Material.STONE);  // floor
+            corridorBlocks.put(key(0, 12, cz), Material.STONE); // ceiling
+            corridorBlocks.put(key(-1, 10, cz), Material.STONE);
+            corridorBlocks.put(key(-1, 11, cz), Material.STONE);
+            corridorBlocks.put(key(1, 10, cz), Material.STONE);
+            corridorBlocks.put(key(1, 11, cz), Material.STONE);
+        }
+        corridorBlocks.put(key(0, 10, 1), Material.STONE); // seals the far end, opposite the door
+        corridorBlocks.put(key(0, 11, 1), Material.STONE);
+        corridorBlocks.put(doorKeyLower, Material.OAK_DOOR);
+        corridorBlocks.put(doorKeyUpper, Material.OAK_DOOR);
+
+        Map<String, Boolean> openStates = Map.of(doorKeyLower, doorOpen, doorKeyUpper, doorOpen);
+        PantryConfig corridorConfig = new PantryConfig(null);
+        corridorConfig.setDeepY(40); // query sits at Y=10, well below: depth alone should suffice if not for the door
+        CellarDetector corridorDetector = new CellarDetector(corridorConfig);
+        return corridorDetector.inspect(new Location(worldFor(corridorBlocks, openStates), 0, 10, 0));
+    }
+
+    /**
+     * A standalone, heightmap-aware World mock: every placed block is solid for occlusion purposes except
+     * doors/trapdoors/gates (whose open/closed state comes from {@code openStates}), and any column with
+     * nothing placed in it reads as open sky, matching how an unbuilt area of a real world would look.
+     */
+    private World worldFor(Map<String, Material> placedBlocks, Map<String, Boolean> openStates) {
+        UUID uid = UUID.randomUUID();
+        return (World) Proxy.newProxyInstance(
+                World.class.getClassLoader(),
+                new Class<?>[]{World.class},
+                (proxy, method, args) -> switch (method.getName()) {
+                    case "getUID" -> uid;
+                    case "getName" -> "standalone_world";
+                    case "getMinHeight" -> -64;
+                    case "getMaxHeight" -> 320;
+                    case "isChunkLoaded" -> true;
+                    case "getBlockAt" -> {
+                        if (args.length == 3) {
+                            yield blockFor(placedBlocks, openStates, (int) args[0], (int) args[1], (int) args[2]);
+                        }
+                        yield null;
+                    }
+                    case "getHighestBlockYAt" -> {
+                        int cx = (int) args[0];
+                        int cz = (int) args[1];
+                        int highest = -64;
+                        for (Map.Entry<String, Material> entry : placedBlocks.entrySet()) {
+                            int[] pos = parseKey(entry.getKey());
+                            if (pos != null && pos[0] == cx && pos[2] == cz) {
+                                highest = Math.max(highest, pos[1]);
+                            }
+                        }
+                        yield highest;
+                    }
+                    case "hashCode" -> uid.hashCode();
+                    case "equals" -> args[0] == proxy;
+                    default -> null;
+                }
+        );
+    }
+
+    private static Block blockFor(Map<String, Material> placedBlocks, Map<String, Boolean> openStates, int x, int y, int z) {
+        String k = key(x, y, z);
+        Material mat = placedBlocks.getOrDefault(k, Material.AIR);
+        Boolean open = openStates.get(k);
+        return (Block) Proxy.newProxyInstance(
+                Block.class.getClassLoader(),
+                new Class<?>[]{Block.class},
+                (proxy, method, args) -> switch (method.getName()) {
+                    case "getType" -> mat;
+                    case "getLightFromSky" -> (byte) 0;
+                    case "getX" -> x;
+                    case "getY" -> y;
+                    case "getZ" -> z;
+                    case "getBlockData" -> open == null ? null
+                            : (Openable) Proxy.newProxyInstance(
+                                    Openable.class.getClassLoader(),
+                                    new Class<?>[]{Openable.class, BlockData.class},
+                                    (p, m, a) -> switch (m.getName()) {
+                                        case "isOpen" -> open;
+                                        default -> null;
+                                    });
+                    default -> null;
+                }
+        );
     }
 
     @Test
