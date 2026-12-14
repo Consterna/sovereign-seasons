@@ -9,7 +9,7 @@ buildscript {
         constraints {
             classpath("org.apache.logging.log4j:log4j-core:2.26.1")
             classpath("org.apache.logging.log4j:log4j-api:2.26.1")
-            classpath("org.codehaus.plexus:plexus-utils:4.2.0")
+            classpath("org.codehaus.plexus:plexus-utils:4.3.0")
         }
     }
 }
