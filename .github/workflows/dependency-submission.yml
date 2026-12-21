@@ -26,12 +26,12 @@ jobs:
           java-version: '21'
 
       - name: Validate Gradle Wrapper
-        uses: gradle/actions/wrapper-validation@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+        uses: gradle/actions/wrapper-validation@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
 
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
       - name: Generate and Submit Dependency Graph
-        uses: gradle/actions/dependency-submission@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+        uses: gradle/actions/dependency-submission@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
         with:
           dependency-graph-exclude-configurations: '^classpath$|.*[Tt]est.*'
